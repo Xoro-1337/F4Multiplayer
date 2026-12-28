@@ -153,7 +153,10 @@ namespace Prediction
 			const bool warming = tripCount < TRIPS;
 			Add(a_arrival - (first + sent));
 			const auto quickest = *std::min_element(trips.begin(), trips.begin() + static_cast<std::ptrdiff_t>(tripCount));
-			const auto most = std::chrono::duration_cast<Clock::duration>((a_arrival - arrival) * FOLLOW);
+			// A state that arrived before the one before it (reordered on the way) makes this delta negative:
+			// the shift does not follow backwards on it, and the clamp below would take its min above its max,
+			// which is undefined behaviour and aborts on Linux.
+			const auto most = (std::max)(std::chrono::duration_cast<Clock::duration>((a_arrival - arrival) * FOLLOW), Clock::duration::zero());
 			arrival = a_arrival;
 			if (warming && quickest < shift - JUMP_OVER) {
 				steppedBack = shift - quickest;
