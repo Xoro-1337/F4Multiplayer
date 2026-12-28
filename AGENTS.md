@@ -8,6 +8,9 @@ and ask.
 
 ### Changes and merges
 
+- Open a pull request only for work that is tested and working in a game and that 100% matches the project's goals
+  and roadmap (docs/ROADMAP.md). Work below that bar stays on its branch, pushed to the fork
+  (`Xoro-1337/F4Multiplayer`); the PR comes when in-game testing is complete.
 - Work on a branch, open a pull request against `main`, never push to `main` directly. A PR that is reviewed (below)
   and tested may be merged without asking the maintainer: keep things moving. Releases still follow the rc-and-test
   rule below.
